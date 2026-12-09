@@ -123,7 +123,8 @@ class StoreDefinition(str, Enum):
 GroceryStores = {
     StoreDefinition.FOODLION: GroceryStore(
         "https://foodlion.com", CollectionType.SCRAPE,
-        "/product-search/{}?searchRef=&semanticSearch=false"
+        "/product/cha-ching-2-ply-paper-towels-41.7-sq-ft/300561",
+        # "/product-search/{}?searchRef=&semanticSearch=false"
     ),
     StoreDefinition.GIANT: GroceryStore(
         "https://giantfood.com", CollectionType.SCRAPE,
@@ -248,6 +249,8 @@ def browser_launch(browser: str, use_my_profile: bool) -> tuple[Path, dict[str, 
 
     profile_dir, profile = copy_personal_profile(browser)
     options["browser_args"] = [f"--profile-directory={profile}"]
+
+    # TODO: So 
     if sys.platform.startswith("linux"):
         options["browser_args"].append(f"--password-store={linux_password_store()}")
     return profile_dir, options
