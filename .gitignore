@@ -1,9 +1,7 @@
 /.venv
-/webpages
 .vscode
-/__pycache__
+**/__pycache__/**
+**/.chrome-profile/**
 /downloaded_files
-/diagnostics
 .env
-/.chrome-profile
-/.brave-profile
+data/
